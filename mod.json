@@ -1,10 +1,10 @@
 {
-    "geode": "5.9.0",
+    "geode": "6.1.0",
     "gd": {
-        "win": "2.2081",
-        "mac": "2.2081",
-        "android": "2.2081",
-        "ios": "2.2081"
+        "win": "2.2091",
+        "mac": "2.2091",
+        "android": "2.2091",
+        "ios": "2.2091"
     },
     "id": "bogdoner.click-indicators",
     "name": "Click Indicators",
@@ -39,7 +39,7 @@
             "description": "How far into the future to show clicks in the level.",
             "type": "float",
             "default": 2.0,
-            "min": 0.5,
+            "min": 0.01,
             "max": 10.0
         },
         "max-notes": {
@@ -113,161 +113,4 @@
         },
         "press-badge": {
             "name": "Badge on the press edge",
-            "description": "A small hollow square riding the press edge of every indicator, level with your player. Easier to track than a full height line.",
-            "type": "bool",
-            "default": true
-        },
-        "player-square": {
-            "name": "Target square on player",
-            "description": "A square at your hitbox centre, matching the badges on the indicators. A badge sitting centred inside it is perfect timing.",
-            "type": "bool",
-            "default": true
-        },
-        "badge-size": {
-            "name": "Badge size",
-            "description": "Width of the square on the press edge, in screen units. It stays this size no matter how far the level zooms out.",
-            "type": "float",
-            "default": 6.0,
-            "min": 2.0,
-            "max": 20.0
-        },
-        "player-line": {
-            "name": "Show line on player",
-            "description": "Draws a line through your icon. An indicator touching it is the exact frame the macro clicks.",
-            "type": "bool",
-            "default": true
-        },
-        "player-color": {
-            "name": "Player line colour",
-            "type": "rgb",
-            "default": "#FFFFFF"
-        },
-        "player-transparency": {
-            "name": "Player line transparency (%)",
-            "type": "int",
-            "default": 45,
-            "min": 0,
-            "max": 100,
-            "control": {
-                "slider": true
-            }
-        },
-        "lane": {
-            "name": "Show rhythm lane",
-            "description": "A ladder at the edge of the screen. Upcoming presses are rungs that descend toward the hit bar, which flashes green on a hit and red on a miss.",
-            "type": "bool",
-            "default": true
-        },
-        "lane-side": {
-            "name": "Lane side",
-            "type": "string",
-            "default": "Left",
-            "one-of": [
-                "Left",
-                "Right",
-                "Middle"
-            ],
-            "description": "Which edge the rhythm lane sits on. Middle lays it flat across the top of the screen instead, with notes running in sideways to a receptor at one end. Upside down lane swaps which end that is."
-        },
-        "mid-lane-hit": {
-            "name": "Middle lane hit position",
-            "description": "Where the hit line sits along the screen when the lane is set to Middle, as a fraction of screen width in from the near edge. Higher moves your aim point towards the centre. Notes use whatever space is left, so raising this shortens the run-in.",
-            "type": "float",
-            "default": 0.38,
-            "min": 0.08,
-            "max": 0.5
-        },
-        "lane-window": {
-            "name": "Lane window (seconds)",
-            "description": "How much time the ladder covers from top to hit line. Lower means faster, more precise notes.",
-            "type": "float",
-            "default": 1.2,
-            "min": 0.3,
-            "max": 6.0
-        },
-        "lane-scale": {
-            "name": "Ladder size",
-            "description": "Overall size of the ladder. 1.0 matches the reference proportions.",
-            "type": "float",
-            "default": 1.0,
-            "min": 0.4,
-            "max": 2.5
-        },
-        "lane-depth": {
-            "name": "Ladder perspective",
-            "description": "How hard the ladder tapers toward the top. Higher is a steeper vanishing point. 1.15 matches the reference.",
-            "type": "float",
-            "default": 1.15,
-            "min": 0.2,
-            "max": 4.0
-        },
-        "note-shape": {
-            "name": "Note shape",
-            "description": "Slab is the perspective ladder. Circle is a flat osu mania lane: dots for taps, grey capsules for holds, no perspective.",
-            "type": "string",
-            "default": "Slab",
-            "one-of": [
-                "Slab",
-                "Circle"
-            ]
-        },
-        "lane-flip": {
-            "name": "Upside down lane",
-            "description": "Flips the rhythm lane: notes travel upward into receptors at the top instead of falling downward. Works for both note shapes.",
-            "type": "bool",
-            "default": false
-        },
-        "lane-transparency": {
-            "name": "Lane transparency (%)",
-            "type": "int",
-            "default": 25,
-            "min": 0,
-            "max": 100,
-            "control": {
-                "slider": true
-            }
-        },
-        "p2-lane": {
-            "name": "Split lane for dual",
-            "description": "Widens the rhythm lane into two columns, player 1 left and player 2 right. Off puts both in one column, told apart by colour.",
-            "type": "bool",
-            "default": true
-        },
-        "accuracy": {
-            "name": "Score my clicks",
-            "description": "Rates every click you make against the macro and shows the verdict beside the lane.",
-            "type": "bool",
-            "default": true
-        },
-        "perfect-ms": {
-            "name": "Perfect window (ms)",
-            "description": "Within this many milliseconds of the macro counts as perfect. In real time, so it means the same thing on a 60 tps macro and a 1200 tps one.",
-            "type": "int",
-            "default": 8,
-            "min": 1,
-            "max": 100
-        },
-        "ok-ms": {
-            "name": "OK window (ms)",
-            "description": "Outside perfect but inside this counts as OK, shading from yellow to orange. Beyond it is a miss.",
-            "type": "int",
-            "default": 33,
-            "min": 2,
-            "max": 400
-        }
-    },
-    "dependencies": {
-        "legowiifun.cheat_api": {
-            "version": ">=1.2.3",
-            "required": true
-        }
-    },
-    "resources": {
-        "files": [
-            "resources/hitcircle2x.png",
-            "resources/taikohitcircle.png",
-            "resources/taikohitcircleoverlay.png",
-            "resources/sliderfollowcircle.png"
-        ]
-    }
-}
+            "description": "A small hollow
