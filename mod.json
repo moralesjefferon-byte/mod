@@ -144,6 +144,7 @@
         },
         "player-transparency": {
             "name": "Player line transparency (%)",
+            "description": "0 is fully solid, 100 is invisible.",
             "type": "int",
             "default": 45,
             "min": 0,
@@ -219,6 +220,7 @@
         },
         "lane-transparency": {
             "name": "Lane transparency (%)",
+            "description": "0 is fully solid, 100 is invisible.",
             "type": "int",
             "default": 25,
             "min": 0,
