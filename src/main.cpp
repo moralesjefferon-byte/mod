@@ -7,6 +7,7 @@
     #define HAS_GEODE_UI 1
 #endif
 
+// Cheat API ships its header under two different paths depending on version.
 #if __has_include(<legowiifun.cheat_api/include/cheatAPI.hpp>)
     #include <legowiifun.cheat_api/include/cheatAPI.hpp>
     #define HAS_CHEAT_API 1
